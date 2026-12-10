@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.1.0",
+  "agent_name": "ReportingAgent",
+  "status": "SUCCESS",
+  "generated_at": "2026-12-10T19:24:40+00:00",
+  "project": {
+    "project_id": "demo-ecommerce",
+    "project_name": "Demo E-commerce",
+    "run_id": "run-demo-001"
+  },
+  "source": {
+    "agent": "CoordinatorAgent",
+    "coordinator_status": "COMPLETED",
+    "input_sha256": "913e8617cb01f78b0dad822a9852a5685d8a1bac57eb19aa1c4f079923816640"
+  },
+  "overall_assessment": "ATTENTION_REQUIRED",
+  "coordinator_summary": "Coordinator đã tổng hợp kết quả phân tích kiến trúc và mã nguồn. Dữ liệu minh họa có một vi phạm, một trường hợp cần xác minh và một dependency tuân thủ.",
+  "architecture_summary": {
+    "architecture_style": "Layered Architecture",
+    "layers": [
+      "Presentation",
+      "Service",
+      "Data"
+    ],
+    "rules_count": null,
+    "description": ""
+  },
+  "delta_summary": null,
+  "statistics": {
+    "total_findings": 3,
+    "findings_by_status": {
+      "VIOLATION": 1,
+      "REVIEW": 1,
+      "COMPLIANT": 1,
+      "UNKNOWN": 0
+    },
+    "findings_by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0,
+      "INFO": 1,
+      "UNSPECIFIED": 0
+    },
+    "violations_by_layer_pair": {},
+    "total_recommendations": 1,
+    "linked_recommendations": 1,
+    "unlinked_recommendations": 0,
+    "violations_with_recommendation": 1,
+    "violation_recommendation_coverage_percent": 100.0,
+    "total_evidence_items": 2,
+    "findings_with_evidence": 2,
+    "findings_without_evidence": 1,
+    "unresolved_items": 1
+  },
+  "rag_summary": {
+    "enabled": true,
+    "mode": "deterministic",
+    "kb_dir": "D:\\Reporting-Agent-1.0-main\\knowledge_base",
+    "kb_fingerprint": "bdb00d731b536170",
+    "indexed_documents": 4,
+    "findings_enriched": 3,
+    "total_queries": 3,
+    "cache_hits": 3,
+    "metrics_preserved": true
+  },
+  "findings": [
+    {
+      "finding_id": "VIO-001",
+      "status": "VIOLATION",
+      "severity": "HIGH",
+      "confidence": 0.94,
+      "title": "Presentation phụ thuộc trực tiếp vào Data",
+      "description": "UserController tham chiếu trực tiếp UserRepository, không tuân thủ quy tắc phân tầng đã cung cấp.",
+      "source_component": "UserController",
+      "target_component": "UserRepository",
+      "source_layer": "",
+      "target_layer": "",
+      "dependency_type": "direct_dependency",
+      "rule_id": "RULE-03",
+      "rule_description": "Presentation không được truy cập trực tiếp Data; cần đi qua Service.",
+      "evidence": [
+        {
+          "file_path": "src/presentation/UserController.java",
+          "line_start": 24,
+          "line_end": 25,
+          "description": "Có tham chiếu trực tiếp đến UserRepository.",
+          "symbol": "UserController"
+        }
+      ],
+      "unresolved_items": [],
+      "tags": [],
+      "raw": {
+        "issue_id": "VIO-001",
+        "title": "Presentation phụ thuộc trực tiếp vào Data",
+        "status": "VIOLATION",
+        "severity": "HIGH",
+        "confidence": 0.94,
+        "source_module": "UserController",
+        "target_module": "UserRepository",
+        "dependency_type": "direct_dependency",
+        "rule_id": "RULE-03",
+        "rule_description": "Presentation không được truy cập trực tiếp Data; cần đi qua Service.",
+        "description": "UserController tham chiếu trực tiếp UserRepository, không tuân thủ quy tắc phân tầng đã cung cấp.",
+        "evidence": [
+          {
+            "file_path": "src/presentation/UserController.java",
+            "line_start": 24,
+            "line_end": 25,
+            "symbol": "UserController",
+            "description": "Có tham chiếu trực tiếp đến UserRepository."
+          }
+        ]
+      },
+      "recommendation_ids": [
+        "REC-VIO-001"
+      ],
+      "reporting_disposition": "REMEDIATION_REQUIRED",
+      "reporting_note": "",
+      "rag_references": [
+        {
+          "doc_id": "layered_architecture.md",
+          "title": "Quy tắc Kiến trúc Phân tầng (Layered Architecture)",
+          "similarity_score": 0.4944,
+          "excerpt": "Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới."
+        },
+        {
+          "doc_id": "dependency_inversion.md",
+          "title": "Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies)",
+          "similarity_score": 0.2126,
+          "excerpt": "Theo nguyên lý Dependency Inversion Principle (DIP), các module cấp cao không nên phụ thuộc trực tiếp vào module cấp thấp mà cả hai nên phụ thuộc vào abstraction (interface hoặc port)."
+        }
+      ],
+      "rag_interpretation": "Dẫn chiếu chuẩn kiến trúc từ [Quy tắc Kiến trúc Phân tầng (Layered Architecture) (layered_architecture.md), Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies) (dependency_inversion.md)]: Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới."
+    },
+    {
+      "finding_id": "REV-002",
+      "status": "REVIEW",
+      "severity": "MEDIUM",
+      "confidence": 0.58,
+      "title": "Dependency tới LegacyPaymentModule cần xác minh",
+      "description": "Chưa đủ thông tin để kết luận dependency có phù hợp kiến trúc hay không.",
+      "source_component": "OrderService",
+      "target_component": "LegacyPaymentModule",
+      "source_layer": "",
+      "target_layer": "",
+      "dependency_type": "module_dependency",
+      "rule_id": "",
+      "rule_description": "",
+      "evidence": [],
+      "unresolved_items": [
+        "Chưa xác nhận LegacyPaymentModule có thuộc phạm vi kiến trúc hiện tại hay không."
+      ],
+      "tags": [],
+      "raw": {
+        "issue_id": "REV-002",
+        "title": "Dependency tới LegacyPaymentModule cần xác minh",
+        "status": "REVIEW",
+        "severity": "MEDIUM",
+        "confidence": 0.58,
+        "source_module": "OrderService",
+        "target_module": "LegacyPaymentModule",
+        "dependency_type": "module_dependency",
+        "description": "Chưa đủ thông tin để kết luận dependency có phù hợp kiến trúc hay không.",
+        "evidence": [],
+        "unresolved_items": [
+          "Chưa xác nhận LegacyPaymentModule có thuộc phạm vi kiến trúc hiện tại hay không."
+        ]
+      },
+      "recommendation_ids": [],
+      "reporting_disposition": "HUMAN_REVIEW_REQUIRED",
+      "reporting_note": "Cần xác minh thêm bằng chứng hoặc quy tắc liên quan trước khi kết luận.",
+      "rag_references": [
+        {
+          "doc_id": "evidence_and_review_protocol.md",
+          "title": "Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW",
+          "similarity_score": 0.2687,
+          "excerpt": "Đối với các finding ở trạng thái REVIEW (chưa đủ cơ sở kết luận vi phạm hay tuân thủ) hoặc thiếu bằng chứng mã nguồn (evidence), nhóm phát triển cần đối chiếu phạm vi biên kiến trúc (bounded context) và danh mục module kế thừa (legacy modules)."
+        },
+        {
+          "doc_id": "dependency_inversion.md",
+          "title": "Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies)",
+          "similarity_score": 0.2045,
+          "excerpt": "Theo nguyên lý Dependency Inversion Principle (DIP), các module cấp cao không nên phụ thuộc trực tiếp vào module cấp thấp mà cả hai nên phụ thuộc vào abstraction (interface hoặc port)."
+        }
+      ],
+      "rag_interpretation": "Dẫn chiếu chuẩn kiến trúc từ [Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW (evidence_and_review_protocol.md), Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies) (dependency_inversion.md)]: Đối với các finding ở trạng thái REVIEW (chưa đủ cơ sở kết luận vi phạm hay tuân thủ) hoặc thiếu bằng chứng mã nguồn (evidence), nhóm phát triển cần đối chiếu phạm vi biên kiến trúc (bounded context) và danh mục module kế thừa (legacy modules)."
+    },
+    {
+      "finding_id": "CMP-003",
+      "status": "COMPLIANT",
+      "severity": "INFO",
+      "confidence": 0.98,
+      "title": "Service truy cập Repository theo quy tắc",
+      "description": "Dependency phù hợp với quy tắc kiến trúc được cung cấp.",
+      "source_component": "OrderService",
+      "target_component": "OrderRepository",
+      "source_layer": "",
+      "target_layer": "",
+      "dependency_type": "direct_dependency",
+      "rule_id": "RULE-04",
+      "rule_description": "Service được phép truy cập Data thông qua Repository.",
+      "evidence": [
+        {
+          "file_path": "src/service/OrderService.java",
+          "line_start": 18,
+          "line_end": null,
+          "description": "OrderService sử dụng OrderRepository qua interface đã khai báo.",
+          "symbol": ""
+        }
+      ],
+      "unresolved_items": [],
+      "tags": [],
+      "raw": {
+        "issue_id": "CMP-003",
+        "title": "Service truy cập Repository theo quy tắc",
+        "status": "COMPLIANT",
+        "severity": "INFO",
+        "confidence": 0.98,
+        "source_module": "OrderService",
+        "target_module": "OrderRepository",
+        "dependency_type": "direct_dependency",
+        "rule_id": "RULE-04",
+        "rule_description": "Service được phép truy cập Data thông qua Repository.",
+        "description": "Dependency phù hợp với quy tắc kiến trúc được cung cấp.",
+        "evidence": [
+          {
+            "file_path": "src/service/OrderService.java",
+            "line_start": 18,
+            "description": "OrderService sử dụng OrderRepository qua interface đã khai báo."
+          }
+        ]
+      },
+      "recommendation_ids": [],
+      "reporting_disposition": "NO_ACTION_REQUIRED",
+      "reporting_note": "",
+      "rag_references": [
+        {
+          "doc_id": "layered_architecture.md",
+          "title": "Quy tắc Kiến trúc Phân tầng (Layered Architecture)",
+          "similarity_score": 0.4401,
+          "excerpt": "Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới."
+        },
+        {
+          "doc_id": "evidence_and_review_protocol.md",
+          "title": "Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW",
+          "similarity_score": 0.1008,
+          "excerpt": "Đối với các finding ở trạng thái REVIEW (chưa đủ cơ sở kết luận vi phạm hay tuân thủ) hoặc thiếu bằng chứng mã nguồn (evidence), nhóm phát triển cần đối chiếu phạm vi biên kiến trúc (bounded context) và danh mục module kế thừa (legacy modules)."
+        }
+      ],
+      "rag_interpretation": "Dẫn chiếu chuẩn kiến trúc từ [Quy tắc Kiến trúc Phân tầng (Layered Architecture) (layered_architecture.md), Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW (evidence_and_review_protocol.md)]: Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới."
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC-VIO-001",
+      "related_finding_ids": [
+        "VIO-001"
+      ],
+      "title": "Đánh giá và lập phương án xử lý dependency Presentation → Data",
+      "priority": "HIGH",
+      "description": "Controller đang phụ thuộc trực tiếp vào Repository.",
+      "action": "Đối chiếu kiến trúc mục tiêu và thiết kế phương án đưa dependency qua lớp Service theo rule đã cung cấp.",
+      "steps": [
+        "Kiểm tra evidence tại UserController.java.",
+        "Đối chiếu các interface Service hiện có với kiến trúc mục tiêu.",
+        "Thống nhất phương án với người phụ trách trước khi chỉnh sửa.",
+        "Chạy lại phân tích nhất quán sau khi thay đổi."
+      ],
+      "target_files": [],
+      "code_snippet": "",
+      "expected_benefit": "Giảm phụ thuộc trực tiếp giữa Presentation và Data, tăng mức tuân thủ quy tắc phân tầng.",
+      "risks": [
+        "Cần rà soát các luồng gọi liên quan trước khi thay đổi dependency."
+      ],
+      "assumptions": [],
+      "requires_human_review": true,
+      "source": "COORDINATOR",
+      "raw": {
+        "recommendation_id": "REC-VIO-001",
+        "related_finding_id": "VIO-001",
+        "title": "Đánh giá và lập phương án xử lý dependency Presentation → Data",
+        "priority": "HIGH",
+        "problem_summary": "Controller đang phụ thuộc trực tiếp vào Repository.",
+        "recommended_action": {
+          "approach": "Đối chiếu kiến trúc mục tiêu và thiết kế phương án đưa dependency qua lớp Service theo rule đã cung cấp.",
+          "steps": [
+            "Kiểm tra evidence tại UserController.java.",
+            "Đối chiếu các interface Service hiện có với kiến trúc mục tiêu.",
+            "Thống nhất phương án với người phụ trách trước khi chỉnh sửa.",
+            "Chạy lại phân tích nhất quán sau khi thay đổi."
+          ]
+        },
+        "expected_benefit": "Giảm phụ thuộc trực tiếp giữa Presentation và Data, tăng mức tuân thủ quy tắc phân tầng.",
+        "risks": [
+          "Cần rà soát các luồng gọi liên quan trước khi thay đổi dependency."
+        ],
+        "requires_human_review": true
+      },
+      "unresolved_finding_ids": []
+    }
+  ],
+  "generated_guidance": [
+    {
+      "guidance_id": "FOLLOWUP-REV-002",
+      "related_finding_id": "REV-002",
+      "type": "EVIDENCE_REVIEW_REQUIRED",
+      "priority": "MEDIUM",
+      "message": "Bổ sung hoặc xác minh evidence, phạm vi kiến trúc và rule liên quan trước khi đưa ra kết luận.",
+      "source": "REPORTING_AGENT_RULE",
+      "is_technical_fix": false
+    }
+  ],
+  "unlinked_recommendations": [],
+  "unresolved_items": [
+    "Cần xác nhận LegacyPaymentModule có thuộc phạm vi kiến trúc hiện tại hay không."
+  ],
+  "metadata": {
+    "coordinator_version": "0.1.0",
+    "analysis_timestamp": "2026-11-16T10:00:00Z",
+    "agents_completed": [
+      "ArchitectureExtractionAgent",
+      "CodeAnalysisAgent",
+      "ConsistencyCheckingAgent"
+    ]
+  },
+  "warnings": [],
+  "report_markdown": "# Báo cáo phân tích kiến trúc — Demo E-commerce\n\n- **Project ID:** `demo-ecommerce`\n- **Run ID:** `run-demo-001`\n- **Coordinator status:** `COMPLETED`\n- **Reporting assessment:** **Cần xử lý vi phạm**\n- **Generated at (UTC):** 2026-12-10T19:24:40+00:00\n- **Input SHA-256:** `913e8617cb01f78b0dad822a9852a5685d8a1bac57eb19aa1c4f079923816640`\n\n> Báo cáo được tổng hợp từ output của Coordinator Agent. Reporting Agent không tự quét mã nguồn, không xác minh độc lập findings và không tự sửa kiến trúc.\n\n## 1. Tóm tắt điều hành\n\nCoordinator đã tổng hợp kết quả phân tích kiến trúc và mã nguồn. Dữ liệu minh họa có một vi phạm, một trường hợp cần xác minh và một dependency tuân thủ.\n\n### Thông tin kiến trúc mục tiêu\n\n- **Phong cách kiến trúc (Architecture Style):** Layered Architecture\n- **Các tầng (Layers / Modules):** Presentation, Service, Data\n\n### Chỉ số chính\n\n| Chỉ số | Giá trị | Trực quan |\n|---|---:|---|\n| Tổng findings | 3 | ████████████████ |\n| Violation | 1 | █████░░░░░░░░░░░ |\n| Review | 1 | █████░░░░░░░░░░░ |\n| Compliant | 1 | █████░░░░░░░░░░░ |\n| Unknown / chưa phân loại | 0 | ░░░░░░░░░░░░░░░░ |\n| Recommendations từ Coordinator | 1 | — |\n| Evidence items | 2 | — |\n| Findings có evidence | 2 | ███████████░░░░░ |\n| Violation có recommendation liên kết | 1 | — |\n| Độ phủ recommendation cho violation | 100.0% | — |\n\n## 2. Findings\n\n### 1. VIO-001 — VIOLATION\n\n- **Severity:** HIGH\n- **Disposition:** REMEDIATION_REQUIRED\n- **Title:** Presentation phụ thuộc trực tiếp vào Data\n- **Mô tả:** UserController tham chiếu trực tiếp UserRepository, không tuân thủ quy tắc phân tầng đã cung cấp.\n- **Dependency:** `UserController` → `UserRepository`\n- **Dependency type:** direct_dependency\n- **Architecture rule:** RULE-03 — Presentation không được truy cập trực tiếp Data; cần đi qua Service.\n- **Confidence:** 94.0%\n- **Recommendations liên kết:** REC-VIO-001\n\n**Evidence:**\n- `src/presentation/UserController.java:24-25` (UserController): Có tham chiếu trực tiếp đến UserRepository.\n\n**Dẫn chiếu tri thức kiến trúc (RAG — TF-IDF Cosine):**\n- *Diễn giải:* Dẫn chiếu chuẩn kiến trúc từ [Quy tắc Kiến trúc Phân tầng (Layered Architecture) (layered_architecture.md), Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies) (dependency_inversion.md)]: Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới.\n- `layered_architecture.md` — **Quy tắc Kiến trúc Phân tầng (Layered Architecture)** (độ tương đồng: `0.4944`)\n- `dependency_inversion.md` — **Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies)** (độ tương đồng: `0.2126`)\n\n### 2. REV-002 — REVIEW\n\n- **Severity:** MEDIUM\n- **Disposition:** HUMAN_REVIEW_REQUIRED\n- **Title:** Dependency tới LegacyPaymentModule cần xác minh\n- **Mô tả:** Chưa đủ thông tin để kết luận dependency có phù hợp kiến trúc hay không.\n- **Dependency:** `OrderService` → `LegacyPaymentModule`\n- **Dependency type:** module_dependency\n- **Architecture rule:** N/A — Không có mô tả rule\n- **Confidence:** 58.0%\n- **Recommendations liên kết:** Chưa có\n- **Ghi chú của Reporting Agent:** Cần xác minh thêm bằng chứng hoặc quy tắc liên quan trước khi kết luận.\n\n**Evidence:**\n- Coordinator không cung cấp evidence cho finding này.\n\n**Nội dung cần làm rõ:**\n- Chưa xác nhận LegacyPaymentModule có thuộc phạm vi kiến trúc hiện tại hay không.\n\n**Dẫn chiếu tri thức kiến trúc (RAG — TF-IDF Cosine):**\n- *Diễn giải:* Dẫn chiếu chuẩn kiến trúc từ [Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW (evidence_and_review_protocol.md), Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies) (dependency_inversion.md)]: Đối với các finding ở trạng thái REVIEW (chưa đủ cơ sở kết luận vi phạm hay tuân thủ) hoặc thiếu bằng chứng mã nguồn (evidence), nhóm phát triển cần đối chiếu phạm vi biên kiến trúc (bounded context) và danh mục module kế thừa (legacy modules).\n- `evidence_and_review_protocol.md` — **Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW** (độ tương đồng: `0.2687`)\n- `dependency_inversion.md` — **Nguyên lý Đảo ngược Phụ thuộc (Dependency Inversion & Cyclic Dependencies)** (độ tương đồng: `0.2045`)\n\n### 3. CMP-003 — COMPLIANT\n\n- **Severity:** INFO\n- **Disposition:** NO_ACTION_REQUIRED\n- **Title:** Service truy cập Repository theo quy tắc\n- **Mô tả:** Dependency phù hợp với quy tắc kiến trúc được cung cấp.\n- **Dependency:** `OrderService` → `OrderRepository`\n- **Dependency type:** direct_dependency\n- **Architecture rule:** RULE-04 — Service được phép truy cập Data thông qua Repository.\n- **Confidence:** 98.0%\n- **Recommendations liên kết:** Chưa có\n\n**Evidence:**\n- `src/service/OrderService.java:18`: OrderService sử dụng OrderRepository qua interface đã khai báo.\n\n**Dẫn chiếu tri thức kiến trúc (RAG — TF-IDF Cosine):**\n- *Diễn giải:* Dẫn chiếu chuẩn kiến trúc từ [Quy tắc Kiến trúc Phân tầng (Layered Architecture) (layered_architecture.md), Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW (evidence_and_review_protocol.md)]: Trong kiến trúc phân tầng chuẩn (Presentation -> Service -> Data), luồng phụ thuộc chỉ được phép đi từ tầng trên xuống tầng liền kề bên dưới.\n- `layered_architecture.md` — **Quy tắc Kiến trúc Phân tầng (Layered Architecture)** (độ tương đồng: `0.4401`)\n- `evidence_and_review_protocol.md` — **Quy trình Xác minh Bằng chứng và Findings trạng thái REVIEW** (độ tương đồng: `0.1008`)\n\n## 3. Đồ thị phụ thuộc kiến trúc & liên kết xử lý\n\n```mermaid\nflowchart TD\n    C[\"Coordinator Agent output\"] --> R[\"Reporting Agent\"]\n    R --> S[\"Normalize and validate\"]\n    S --> A[\"Analyze and map findings\"]\n    A --> O[\"Report / Graph / CSV / JSON\"]\n    subgraph FINDINGS[\"Coordinator findings\"]\n        F1[\"VIO-001 | VIOLATION | HIGH\"]\n        A --> F1\n        F2[\"REV-002 | REVIEW | MEDIUM\"]\n        A --> F2\n        F3[\"CMP-003 | COMPLIANT | INFO\"]\n        A --> F3\n    end\n    subgraph DEPENDENCIES[\"Architectural dependency map\"]\n        COMP1[\"UserController\"]\n        COMP2[\"UserRepository\"]\n        COMP3[\"OrderService\"]\n        COMP4[\"LegacyPaymentModule\"]\n        COMP5[\"OrderRepository\"]\n        COMP1 --x|\"VIO-001: VIOLATION\"| COMP2\n        COMP3 -.->|\"REV-002: REVIEW\"| COMP4\n        COMP3 -->|\"CMP-003: COMPLIANT\"| COMP5\n    end\n    subgraph RECOMMENDATIONS[\"Coordinator recommendations\"]\n        REC1[\"REC-VIO-001 | Đánh giá và lập phương án xử lý dependency Presentation → Data\"]\n    end\n    F1 -. related .-> REC1\n```\n\n## 4. Recommendations do Coordinator cung cấp\n\n### 1. REC-VIO-001 — Đánh giá và lập phương án xử lý dependency Presentation → Data\n\n- **Finding liên quan:** VIO-001\n- **Priority:** HIGH\n- **Mô tả vấn đề:** Controller đang phụ thuộc trực tiếp vào Repository.\n- **Hướng xử lý:** Đối chiếu kiến trúc mục tiêu và thiết kế phương án đưa dependency qua lớp Service theo rule đã cung cấp.\n- **Các bước:**\n  1. Kiểm tra evidence tại UserController.java.\n  2. Đối chiếu các interface Service hiện có với kiến trúc mục tiêu.\n  3. Thống nhất phương án với người phụ trách trước khi chỉnh sửa.\n  4. Chạy lại phân tích nhất quán sau khi thay đổi.\n- **Lợi ích kỳ vọng:** Giảm phụ thuộc trực tiếp giữa Presentation và Data, tăng mức tuân thủ quy tắc phân tầng.\n- **Rủi ro:** Cần rà soát các luồng gọi liên quan trước khi thay đổi dependency.\n- **Cần human review:** Có\n\n## 5. Hướng theo dõi do Reporting Agent tạo\n\n> Đây là quy tắc theo dõi ở tầng báo cáo, không phải phương án sửa kỹ thuật và không thay thế recommendation từ Coordinator.\n\n- **FOLLOWUP-REV-002** — `REV-002` — **EVIDENCE_REVIEW_REQUIRED**: Bổ sung hoặc xác minh evidence, phạm vi kiến trúc và rule liên quan trước khi đưa ra kết luận.\n\n## 6. Nội dung chưa được giải quyết\n\n- Cần xác nhận LegacyPaymentModule có thuộc phạm vi kiến trúc hiện tại hay không.\n\n## 7. Chất lượng dữ liệu và cảnh báo\n\nKhông phát hiện cảnh báo cấu trúc đáng chú ý trong quá trình chuẩn hóa.\n\n## 8. Phương pháp và giới hạn\n\n1. Dữ liệu findings, evidence, rule và recommendations được lấy từ Coordinator Agent.\n2. Reporting Agent chuẩn hóa tên trường, thống kê trạng thái/mức độ, liên kết recommendation với finding và kết xuất báo cáo.\n3. Khi Coordinator không cung cấp severity, báo cáo gán mức mặc định theo trạng thái để phục vụ sắp xếp: VIOLATION → HIGH, REVIEW → MEDIUM, COMPLIANT → INFO. Đây là mức mặc định báo cáo, không phải đánh giá tác động độc lập.\n4. Reporting Agent không tự tạo technical fix. Các mục trong phần hướng theo dõi chỉ là yêu cầu tiếp theo ở mức quy trình.\n5. Kết luận phụ thuộc vào tính đầy đủ, chính xác và phạm vi dữ liệu đầu vào.\n6. Module RAG truy xuất tài liệu chuẩn từ Kho tri thức (knowledge_base) để bổ sung ngữ cảnh diễn giải, giữ nguyên toàn bộ số liệu định lượng từ Coordinator.\n\n---\n*Generated by Reporting Agent.*\n",
+  "graph_mermaid": "flowchart TD\n    C[\"Coordinator Agent output\"] --> R[\"Reporting Agent\"]\n    R --> S[\"Normalize and validate\"]\n    S --> A[\"Analyze and map findings\"]\n    A --> O[\"Report / Graph / CSV / JSON\"]\n    subgraph FINDINGS[\"Coordinator findings\"]\n        F1[\"VIO-001 | VIOLATION | HIGH\"]\n        A --> F1\n        F2[\"REV-002 | REVIEW | MEDIUM\"]\n        A --> F2\n        F3[\"CMP-003 | COMPLIANT | INFO\"]\n        A --> F3\n    end\n    subgraph DEPENDENCIES[\"Architectural dependency map\"]\n        COMP1[\"UserController\"]\n        COMP2[\"UserRepository\"]\n        COMP3[\"OrderService\"]\n        COMP4[\"LegacyPaymentModule\"]\n        COMP5[\"OrderRepository\"]\n        COMP1 --x|\"VIO-001: VIOLATION\"| COMP2\n        COMP3 -.->|\"REV-002: REVIEW\"| COMP4\n        COMP3 -->|\"CMP-003: COMPLIANT\"| COMP5\n    end\n    subgraph RECOMMENDATIONS[\"Coordinator recommendations\"]\n        REC1[\"REC-VIO-001 | Đánh giá và lập phương án xử lý dependency Presentation → Data\"]\n    end\n    F1 -. related .-> REC1\n",
+  "findings_csv": "finding_id,status,severity,confidence,title,description,source_component,target_component,source_layer,target_layer,dependency_type,rule_id,rule_description,recommendation_ids,evidence_count,reporting_disposition\r\nVIO-001,VIOLATION,HIGH,0.94,Presentation phụ thuộc trực tiếp vào Data,\"UserController tham chiếu trực tiếp UserRepository, không tuân thủ quy tắc phân tầng đã cung cấp.\",UserController,UserRepository,,,direct_dependency,RULE-03,Presentation không được truy cập trực tiếp Data; cần đi qua Service.,REC-VIO-001,1,REMEDIATION_REQUIRED\r\nREV-002,REVIEW,MEDIUM,0.58,Dependency tới LegacyPaymentModule cần xác minh,Chưa đủ thông tin để kết luận dependency có phù hợp kiến trúc hay không.,OrderService,LegacyPaymentModule,,,module_dependency,,,,0,HUMAN_REVIEW_REQUIRED\r\nCMP-003,COMPLIANT,INFO,0.98,Service truy cập Repository theo quy tắc,Dependency phù hợp với quy tắc kiến trúc được cung cấp.,OrderService,OrderRepository,,,direct_dependency,RULE-04,Service được phép truy cập Data thông qua Repository.,,1,NO_ACTION_REQUIRED\r\n",
+  "recommendations_csv": "recommendation_id,related_finding_ids,title,priority,description,action,steps,target_files,expected_benefit,requires_human_review,source\r\nREC-VIO-001,VIO-001,Đánh giá và lập phương án xử lý dependency Presentation → Data,HIGH,Controller đang phụ thuộc trực tiếp vào Repository.,Đối chiếu kiến trúc mục tiêu và thiết kế phương án đưa dependency qua lớp Service theo rule đã cung cấp.,Kiểm tra evidence tại UserController.java. | Đối chiếu các interface Service hiện có với kiến trúc mục tiêu. | Thống nhất phương án với người phụ trách trước khi chỉnh sửa. | Chạy lại phân tích nhất quán sau khi thay đổi.,,\"Giảm phụ thuộc trực tiếp giữa Presentation và Data, tăng mức tuân thủ quy tắc phân tầng.\",True,COORDINATOR\r\n"
+}

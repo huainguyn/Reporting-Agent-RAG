@@ -1,0 +1,27 @@
+flowchart TD
+    C["Coordinator Agent output"] --> R["Reporting Agent"]
+    R --> S["Normalize and validate"]
+    S --> A["Analyze and map findings"]
+    A --> O["Report / Graph / CSV / JSON"]
+    subgraph FINDINGS["Coordinator findings"]
+        F1["VIO-001 | VIOLATION | HIGH"]
+        A --> F1
+        F2["REV-002 | REVIEW | MEDIUM"]
+        A --> F2
+        F3["CMP-003 | COMPLIANT | INFO"]
+        A --> F3
+    end
+    subgraph DEPENDENCIES["Architectural dependency map"]
+        COMP1["UserController"]
+        COMP2["UserRepository"]
+        COMP3["OrderService"]
+        COMP4["LegacyPaymentModule"]
+        COMP5["OrderRepository"]
+        COMP1 --x|"VIO-001: VIOLATION"| COMP2
+        COMP3 -.->|"REV-002: REVIEW"| COMP4
+        COMP3 -->|"CMP-003: COMPLIANT"| COMP5
+    end
+    subgraph RECOMMENDATIONS["Coordinator recommendations"]
+        REC1["REC-VIO-001 | Đánh giá và lập phương án xử lý dependency Presentation → Data"]
+    end
+    F1 -. related .-> REC1
